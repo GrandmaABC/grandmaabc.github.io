@@ -1,4 +1,4 @@
-const VER='ee478c3e';const TX={
+const VER='c9cc9d95';const TX={
 en:{name:'English',t:'Photo bingo maker: free printable bingo with your own family photos',d:'Add your photos, type the names and print bingo boards with your own family on them. Free, no sign-up, and the photos never leave your phone.',h:'Bingo with your own family on it',s:'Add your photos, type the names, print the boards. Grandpa’s face wins more laughs than a picture of a banana.',
 add:'Add photos',smp:'Try it with sample pictures',more:'Add more photos',cap:'Name or word',rm:'Remove',clr:'Start over',clrq:'Remove all photos and start over?',ti:'Title on the boards',tip:'Family bingo',g:'Size of a board',g3:'3 by 3',g4:'4 by 4',n:'How many boards',pp:'Paper',mix:'Mix again',mk:'Make the PDF',
 need:'{n} photos. Add {m} more for these boards.',ok:'{n} photos. Every board comes out different.',mkg:'Making your PDF…',done:'Done. The PDF is in your downloads: {b} boards and a page for the caller.',full:'You can use up to 60 photos.',bad:'{n} photos couldn’t be opened. Try them as JPG or PNG.',err:'That didn’t work. Try again with fewer photos.',lim:'The free version makes up to 6 boards.',
