@@ -64,6 +64,7 @@ body{overflow-wrap:break-word}.go,.sec{max-width:100%}.who,.nav:not(.one){grid-t
 .again{grid-template-columns:repeat(auto-fill,minmax(max(1.8em,(100% - 41px)/6),1fr))}
 /* whose voice is this */
 .ask1{border:2px solid #221B3A;background:#fff;border-radius:18px;padding:12px 14px;margin:14px 0}.ask1 p{margin:0 0 10px}.ask1 .nav button:last-child{background:#221B3A;color:#fff}
+.door{font-size:16px;line-height:1.4;margin:0 0 18px;max-width:34em}.door a{color:inherit;display:inline-block;padding:2px 0}
 .pg{--w:210mm;--h:297mm;width:var(--w);height:var(--h);background:#fff;color:#221B3A;position:relative;overflow:hidden;font:5.2mm/1.4 Andika,sans-serif;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left}
 .letter .pg{--w:215.9mm;--h:279.4mm}
 .pg *{box-sizing:border-box;margin:0;padding:0}
