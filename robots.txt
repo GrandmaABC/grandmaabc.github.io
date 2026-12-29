@@ -14,4 +14,4 @@ Disallow: /
 
 User-agent: *
 Allow: /
-Sitemap: https://grandmaabc.github.io/sitemap.xml
+Sitemap: https://nanatells.com/sitemap.xml
