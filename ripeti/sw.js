@@ -1,4 +1,4 @@
 // keeps the pages you opened, so that they also work without internet
-const C='ripeti-1',F=['/ripeti/a/app.js','/ripeti/a/s.css','/ripeti/a/a4.woff2','/ripeti/a/a8.woff2','/ripeti/'];
+const C='ripeti-1',F=['/ripeti/a/app.js','/ripeti/a/s.css','/ripeti/a/a4.woff2','/ripeti/a/a8.woff2','/ripeti/','/ripeti/tabella-comunicazione/'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)).catch(()=>{}))});self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith('/ripeti/')||/\.(pdf|bin)$|\/workbook\//.test(u.pathname))return;const k=u.origin+u.pathname;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(C).then(x=>x.put(k,c)))}return r}).catch(async()=>(await (await caches.open(C)).match(k))||Response.error()))});
