@@ -1,0 +1,3 @@
+Young Serif, Kalam and Karla, SIL Open Font License 1.1, https://openfontlicense.org
+qrcode-generator, MIT, Kazuhiko Arase, https://github.com/kazuhikoarase/qrcode-generator
+QR Code is a registered trademark of DENSO WAVE INCORPORATED
