@@ -12,7 +12,9 @@ const dec=h=>{try{const r=Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,
 const note=(k,g,then)=>{const s=()=>{document.dispatchEvent(new CustomEvent('gv',{detail:k+' '+Math.min(g,3)}));if(then)then()};document.readyState==='complete'?s():addEventListener('load',s,{once:true})};
 const el=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p)k==='on'?e.onclick=p.on:k==='text'?e.textContent=p.text:e.setAttribute(k,p[k]);e.append(...c.filter(Boolean));return e};
 const mem={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},mine(v){try{if(v===undefined)return JSON.parse(localStorage.getItem('quiz-mine'));localStorage.setItem('quiz-mine',JSON.stringify(v))}catch(e){return null}}};
-let S;const save=()=>mem.set('quiz',S);
+// answers so far survive the back button and a second tap on the link: 20 minutes, only on this phone, only until the quiz is finished
+const KEEP=12e5,go=v=>{try{if(v===undefined){const o=JSON.parse(localStorage.getItem('quiz-go'));return o&&o.s&&Math.abs(Date.now()-o.t)<KEEP?o.s:null}if(v.v==='play'&&v.p&&!v.p.own&&v.p.r.length||v.v==='make'&&v.a.length)localStorage.setItem('quiz-go',JSON.stringify({t:Date.now(),s:v}));else if(/end|done|start/.test(v.v))localStorage.removeItem('quiz-go')}catch(e){return null}};
+let S;const save=()=>{mem.set('quiz',S);go(S)};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const show=(c,...k)=>{document.body.style.setProperty('--c',COL[c%COL.length]);app.textContent='';app.append(...k.filter(Boolean));const h=app.querySelector('h1,h2');if(show.n){h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)}show.n=1;show.t=Date.now();save()};
 // a double tap must not answer the next question as well
@@ -21,7 +23,7 @@ const btn=(t,on,c='big')=>el('button',{type:'button',class:c,text:t,on});
 const bar=i=>{const b=el('div',{class:'bar','aria-hidden':'true'});for(let j=0;j<N;j++)b.append(el('i',{class:j<i?'d':j===i?'n':''}));return b};
 // ---------- making one ----------
 function start(msg){const me=mem.mine(),old=me&&me.h&&dec(me.h),i=el('input',{id:'nm',maxlength:'20',autocomplete:'given-name',placeholder:T.nh,enterkeyhint:'go'}),er=el('p',{class:'er',role:'alert'});i.value=S.n||'';
- const go=()=>{const n=clean(i.value);if(!n){er.textContent=T.need;i.focus();return}S.n=n;S.v='make';if(!S.o||S.o.length!==Q.length){S.o=shuffle(Q.map((_,k)=>k));S.a=[];S.i=0}ask()};
+ const go=()=>{const n=clean(i.value);if(!n){er.textContent=i.value.trim()&&!/\p{L}/u.test(i.value)?T.ltr:T.need;i.focus();return}S.n=n;S.v='make';if(!S.o||S.o.length!==Q.length){S.o=shuffle(Q.map((_,k)=>k));S.a=[];S.i=0}ask()};
  const fm=el('form',{},el('label',{for:'nm',text:T.nm}),i,er,el('button',{class:'big',text:T.go}));fm.onsubmit=e=>{e.preventDefault();go()};S.v='start';const have=old?el('div',{class:'old'},el('p',{text:T.mn}),btn(T.mo,()=>{S.n=old.n;S.g=old.g;S.a=old.a;S.h=me.h;S.counted=1;S.v='done';done()},S.to?'so':'lnk')):null;
  show(0,msg?el('p',{class:'er box',text:T.bad}):null,el('h1',{text:S.to?f(T.yt,{n:S.to.n}):T.h}),el('p',{class:'ld',text:T.p}),S.to?have:null,fm,el('p',{class:'sm',text:T.tm}),S.to?null:have)}
 function ask(){const i=S.i,q=S.o[i],pick=a=>{S.a[i]=[q,a];if(i+1<N){S.i++;ask()}else{S.v='done';const h=enc({g:S.g,a:S.a.slice(0,N),n:S.n});mem.mine({h});S.h=h;if(!S.counted){S.counted=1;note('made',S.g)}done()}};
@@ -41,7 +43,7 @@ function end(){const s=S.p.r.filter((k,i)=>k===Z.a[i][1]).length,v=s===10?4:s>7?
 function confetti(){const c=el('div',{class:'cf','aria-hidden':'true'});for(let i=0;i<40;i++){const p=el('i');p.style.cssText=`left:${Math.random()*100}%;background:${COL[i%5]};animation-delay:${Math.random()*.6}s;transform:rotate(${Math.random()*360}deg)`;c.append(p)}document.body.append(c);setTimeout(()=>c.remove(),3800)}
 function fresh(g,to,n){S={v:'start',g,to,n,o:null,a:[],i:0}}
 // ---------- opening the page ----------
-function open(){const h=location.hash.slice(1),z=h&&dec(h),old=mem.get('quiz');document.querySelectorAll('nav a').forEach(a=>a.href=a.getAttribute('href').split('#')[0]+(z?'#'+h:''));
+function open(){const h=location.hash.slice(1),z=h&&dec(h),old=mem.get('quiz')||go();document.querySelectorAll('nav a').forEach(a=>a.href=a.getAttribute('href').split('#')[0]+(z?'#'+h:''));
  if(z){if(old&&old.k===h&&old.p&&(old.v==='play'||old.v==='end')&&Array.isArray(old.p.r)){S=old;Z=z;S.p.own=0;return S.v==='end'?end():guess()}S={k:h,c:old&&old.k===h?old.c:0};document.documentElement.dataset.v='got';play0(z);const me=S;if(!S.c)note('opened',z.g,()=>{me.c=1;if(S===me)save()});return}
  document.documentElement.removeAttribute('data-v');if(!h&&old&&!old.k&&old.v){S=old;Z=null;if(S.v==='make'&&S.o)return ask();if(S.v==='done'||S.p)return S.v='done',done();return start()}fresh(0,null,'');if(h)plain();start(!!h)}
 // from here on the page is about your own quiz, so the friend's link goes away
